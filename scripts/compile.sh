@@ -4,6 +4,7 @@ gcc movavg.c -o movavg -lm
 gfortran -o ave ave.f90
 gfortran -o rdf rdf.f90
 chmod +x rdf_pp.sh
+chmod +x abinit_local
 
 # Find script path
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
