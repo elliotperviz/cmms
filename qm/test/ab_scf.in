@@ -1,0 +1,86 @@
+# MoS2 monolayer
+#
+# General parameters
+tolsym 1e-6
+
+chkprim 0
+chksymbreak 0
+
+prtden 0
+prtwf 0
+
+# Definition of the unit cell
+acell 3*1 Angstrom
+rprim
+   1.5920630411037595   -2.7575340760443292    0.0000000000000000
+   1.5920630411037595    2.7575340760443292    0.0000000000000000
+   0.0000000000000000    0.0000000000000000   17.3345999500000012
+
+#Definition of the atoms
+ntypat 2
+znucl 42 16
+pseudos "mo.psp8, s.psp8"
+
+# Definition of the atoms
+natom 3
+typat 1 2 2
+xcart
+  0.0000000000000000  0.0000000000000000  8.6672999749999988
+  1.5920630411037595  0.9191780253481097 10.2186249816333508
+  1.5920630411037595  0.9191780253481100  7.1159749683666504 Angstrom
+
+# Definition of the plane wave basis set
+ecut 500 eV        # Maximal kinetic energy cut-off, in eV
+dilatmx 1.1
+
+# Definition of the k-point grid
+kptopt 1           # Automatic generation of k-points on a symmetry reduced mesh
+ngkpt 3 3 1        # This is an 3x3x1 grid based on the primitive vectors
+nshiftk 1
+shiftk 0 0 0
+
+# Definition of the SCF procedure
+nstep 200         # Maximal number of SCF steps
+toldfe 1.0d-8 eV  # Total energy convergence tolerance
+diemac 12.0       # Although this is not mandatory, it is worth to
+                  # precondition the SCF cycle. The model dielectric
+                  # function used as the standard preconditioner
+                  # is described in the "dielng" input variable section.
+                  # Here, we follow the prescriptions for molecules
+                  # in a big box
+occopt 1          # Semiconductor occupation
+
+# Exchange correlation
+ixc 11
+
+# van-der-Waals correction
+#vdw_xc      6    # DFT-D3
+#vdw_tol     1e-8
+#vdw_tol_3bt 1e-5
+
+# Parallelisation
+#autoparal 1
+#max_ncpus 8
+#paral_kgb 1
+
+#np_spkpt 3
+#npfft 2
+#npband 1
+#bandpp 1
+
+ndtset 2 jdtset 1 2
+
+# DATASET 1: Geometry optimisation
+#********************************************
+optcell1   9
+ionmov1    2
+ntime1     300
+tolmxf1    5.0d-5 #Ha/Bohr
+ecutsm1    0.5
+
+# DATASET 2: SCF calculation
+#********************************************
+getcell2   1
+getxred2   1
+prtden2    1
+prtposcar2 1

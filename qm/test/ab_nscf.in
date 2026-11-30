@@ -1,0 +1,87 @@
+# Monolayer MoS2
+#
+# General parameters
+tolsym 1e-6
+
+chkprim 0
+chksymbreak 0
+
+prtden 0
+prtwf 0
+
+# Read optimised crystal structure
+structure "abifile:ab_scfo_DS2_GSR.nc"
+
+# Pseudopotential(s)
+pseudos "mo.psp8, s.psp8"
+
+# Definition of the plane wave basis set
+ecut 500 eV        # Maximal kinetic energy cut-off, in eV
+dilatmx 1.1
+
+# Definition of the k-point grid
+kptopt 1           # Automatic generation of k-points on a symmetry reduced mesh
+ngkpt 3 3 1        # This is an 3x3x1 grid based on the primitive vectors
+nshiftk 1
+shiftk 0 0 0
+
+# Definition of the SCF procedure
+nstep 200         # Maximal number of SCF steps
+diemac 12.0       # Although this is not mandatory, it is worth to
+                  # precondition the SCF cycle. The model dielectric
+                  # function used as the standard preconditioner
+                  # is described in the "dielng" input variable section.
+                  # Here, we follow the prescriptions for molecules
+                  # in a big box
+occopt 1          # Semiconductor occupation
+
+# Exchange correlation
+ixc 11
+
+# van-der-Waals correction
+#vdw_xc      6    # DFT-D3
+#vdw_tol     1e-8
+#vdw_tol_3bt 1e-5
+
+# Parallelisation
+#autoparal 1
+#max_ncpus 8
+#paral_kgb 1
+
+#np_spkpt 3
+#npfft 2
+#npband 1
+#bandpp 1
+
+# Read converged electronic density
+getden_filepath "ab_scfo_DS2_DEN"
+
+# Do not read wavefunctions
+getwfk 0
+irdwfk 0
+
+ndtset 2 jdtset 3 4
+
+# DATASET 3: Density of states
+#********************************************
+kptopt3    3
+iscf3     -3
+tolwfr3    1.0d-10
+nband3     20
+dosdeltae3 0.0069986 eV
+prtdos3    3
+prtdosm3   1
+
+# DATASET 4: Electronic band structure
+#********************************************
+prtden4    0
+tolwfr4    1.0d-8
+nband4    20
+iscf4     -2
+kptopt4   -3
+ndivsm4    10
+kptbounds4
+ 0.00000000000000 0.00000000000000 0.0
+ 0.50000000000000 0.00000000000000 0.0
+ 0.33333333333333 0.33333333333333 0.0
+ 0.00000000000000 0.00000000000000 0.0

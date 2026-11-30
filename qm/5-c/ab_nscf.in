@@ -9,14 +9,14 @@ chksymbreak 0
 prtden 0
 prtwf 0
 
-# Pseudopotential
-pseudos "c.psp8"
-
 # Read optimised crystal structure
 structure "abifile:ab_scfo_DS2_GSR.nc"
 
+# Pseudopotential(s)
+pseudos "c.psp8"
+
 # Definition of the plane wave basis set
-ecut 400 eV
+ecut 500 eV
 dilatmx 1.1
 
 # Definition of the k-point grid

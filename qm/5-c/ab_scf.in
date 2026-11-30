@@ -9,9 +9,6 @@ chksymbreak 0
 prtden 0
 prtwf 0
 
-# Pseudopotential
-pseudos "c.psp8"
-
 # Definition of the unit cell
 acell 3*1 Angstrom
 rprim
@@ -22,6 +19,7 @@ rprim
 # Definition of the atom types
 ntypat 1
 znucl 6
+pseudos "c.psp8"
 
 # Definition of the atoms
 natom 2
@@ -31,7 +29,7 @@ xred
  0.66666666666667  0.33333333333333  0.00000000000000
 
 # Definition of the plane wave basis set
-ecut 400 eV
+ecut 500 eV
 dilatmx 1.1
 
 # Definition of the k-point grid
@@ -42,10 +40,10 @@ shiftk 0 0 0
 
 # Definition of the SCF procedure
 nstep 200
-diemac 1000000
 toldfe 1.0d-8 eV
-occopt 3
-tsmear 0.01
+diemac 1000000
+occopt 3         # Occupations according to the Fermi-Dirac distribution
+tsmear 0.01      # with smearing (in Ha)
 
 # Exchange correlation
 ixc 11
@@ -67,16 +65,17 @@ ixc 11
 
 ndtset 2 jdtset 1 2
 
-# DATASET 1: SCF calculation
+# DATASET 1: Geometry optimisation
 #********************************************
-prtposcar1 1
+optcell1   9
+ionmov1    2
+ntime1     300
+tolmxf1    5.0d-5 #Ha/Bohr
+ecutsm1    0.5
 
-# DATASET 2: Geometry optimisation
+# DATASET 2: SCF calculation
 #********************************************
-optcell2   9
-ionmov2    2
-ntime2     300
-tolmxf2    5.0d-5 #Ha/Bohr
-ecutsm2    0.5
+getcell2   1
+getxred2   1
 prtden2    1
 prtposcar2 1
