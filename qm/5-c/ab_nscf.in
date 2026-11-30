@@ -70,7 +70,6 @@ prtdosm3   1
 
 # DATASET 4: Electronic band structure
 #********************************************
-prtden4    0
 tolwfr4    1.0d-8
 nband4    20
 iscf4     -2
