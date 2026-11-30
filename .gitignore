@@ -39,6 +39,12 @@ DOS_TOTAL_SHIFTED
 # -------------------------
 # Phonopy output files
 # -------------------------
+001/
+002/
+003/
+004/
+005/
+006/
 supercell.in
 FORCE_CONSTANTS
 FORCE_SETS
