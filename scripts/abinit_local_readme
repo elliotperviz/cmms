@@ -1,0 +1,72 @@
+# ABINIT local execution wrapper
+
+## Purpose
+
+The NFS-mounted home directories do not support the file locking required by ROMIO when writing NetCDF files.
+
+The `abinit_local` wrapper circumvents this limitation by:
+
+1. Creating a unique working directory in `/tmp`.
+2. Copying the contents of the current calculation directory to local storage.
+3. Executing ABINIT within the temporary directory.
+4. Copying the calculation files back to the original directory.
+5. Removing the temporary directory.
+
+Each temporary directory contains the username and a randomly generated suffix, preventing conflicts between users and simultaneous calculations.
+
+## Serial execution
+
+Instead of running:
+
+```bash
+abinit ab.in
+```
+
+run:
+
+```bash
+abinit_local ab.in
+```
+
+## Parallel execution
+
+Specify the number of MPI processes using the `ABINIT_NPROC` environment variable:
+
+```bash
+ABINIT_NPROC=8 abinit_local ab.in
+```
+
+**Do not launch the wrapper using `mpirun`:**
+
+```bash
+# INCORRECT
+mpirun -np 8 abinit_local ab.in
+
+# CORRECT
+ABINIT_NPROC=8 abinit_local ab.in
+```
+
+The wrapper invokes `mpirun` internally. Launching the wrapper itself with `mpirun` would create multiple independent calculations.
+
+If `ABINIT_NPROC` is not specified, the calculation runs serially.
+
+## Sequential SCF and NSCF calculations
+
+```bash
+ABINIT_NPROC=8 abinit_local ab_scf.in &&
+ABINIT_NPROC=8 abinit_local ab_nscf.in
+```
+
+The NSCF calculation starts only if the SCF calculation exits successfully.
+
+## Important usage notes
+
+- Launch the wrapper from the directory containing the calculation input files.
+- All files in the current directory are copied to temporary storage.
+- Use separate calculation directories for simultaneous calculations.
+- Ensure that the number of MPI processes is compatible with the parallelisation parameters specified in the ABINIT input.
+- Symbolic links are preserved. Files accessed through links pointing to NFS remain on NFS.
+- Existing output files may be overwritten.
+- Calculation files are copied back even if ABINIT terminates with an error.
+- If copying the results back fails, the temporary directory is retained and its location is reported.
+- The wrapper is intended for single-node execution.

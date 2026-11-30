@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+# Original working directory
+ORIG_DIR="$(pwd -P)"
+
+# Locate ABINIT executable
+ABINIT_BIN="$(command -v abinit)"
+
+# Number of MPI processes (default: 1)
+NPROC="${ABINIT_NPROC:-1}"
+
+# Validate number of MPI processes
+if ! [[ "${NPROC}" =~ ^[1-9][0-9]*$ ]]; then
+    echo "ERROR: ABINIT_NPROC must be a positive integer." >&2
+    exit 1
+fi
+
+# Create a unique local working directory
+WORK_DIR="$(mktemp -d "/tmp/abinit_$(id -un)_XXXXXXXX")"
+
+echo "=================================================="
+echo "ABINIT local execution"
+echo "Original directory:  ${ORIG_DIR}"
+echo "Temporary directory: ${WORK_DIR}"
+echo "MPI processes:       ${NPROC}"
+echo "=================================================="
+
+# Copy calculation directory to local storage
+cp -a "${ORIG_DIR}/." "${WORK_DIR}/"
+
+# Run ABINIT from local storage
+cd "${WORK_DIR}"
+
+EXIT_CODE=0
+
+if [[ "${NPROC}" -gt 1 ]]; then
+    mpirun -np "${NPROC}" "${ABINIT_BIN}" "$@" \
+        || EXIT_CODE=$?
+else
+    "${ABINIT_BIN}" "$@" || EXIT_CODE=$?
+fi
+
+# Return to original directory
+cd "${ORIG_DIR}"
+
+# Copy calculation files back
+echo "Copying files back to ${ORIG_DIR}"
+
+if cp -a "${WORK_DIR}/." "${ORIG_DIR}/"; then
+    rm -rf -- "${WORK_DIR}"
+else
+    echo "ERROR: Failed to copy files back." >&2
+    echo "Files retained in ${WORK_DIR}" >&2
+    exit 1
+fi
+
+echo "=================================================="
+echo "ABINIT exit code: ${EXIT_CODE}"
+echo "=================================================="
+
+exit "${EXIT_CODE}"
