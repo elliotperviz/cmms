@@ -39,6 +39,7 @@ DOS_TOTAL_SHIFTED
 # -------------------------
 # Phonopy output files
 # -------------------------
+supercell.in
 FORCE_CONSTANTS
 FORCE_SETS
 phonopy_disp.yaml
