@@ -29,6 +29,7 @@ ab_scf.abo*
 ab_scfo_*
 ab_nscf.abo*
 ab_nscfo_*
+*.nc
 __ABI_MPIABORTFILE__
 out
 *.xsf
