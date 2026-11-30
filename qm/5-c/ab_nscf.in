@@ -1,0 +1,83 @@
+# Monolayer graphene
+#
+# General parameters
+tolsym 1e-6
+
+chkprim 0
+chksymbreak 0
+
+prtden 0
+prtwf 0
+
+# Pseudopotential
+pseudos "c.psp8"
+
+# Read optimised crystal structure
+structure "abifile:ab_scfo_DS2_GSR.nc"
+
+# Definition of the plane wave basis set
+ecut 400 eV
+dilatmx 1.1
+
+# Definition of the k-point grid
+kptopt 1
+ngkpt 3 3 1
+nshiftk 1
+shiftk 0 0 0
+
+# Definition of the SCF procedure
+nstep 200
+diemac 1000000
+occopt 3
+tsmear 0.01
+
+# Exchange correlation
+ixc 11
+
+# van-der-Waals correction
+#vdw_xc      6
+#vdw_tol     1e-8
+#vdw_tol_3bt 1e-5
+
+# Parallelisation
+#autoparal 1
+#max_ncpus 8
+#paral_kgb 1
+
+#np_spkpt 4
+#npfft 2
+#npband 1
+#bandpp 1
+
+# Read converged electronic density
+getden_filepath "ab_scfo_DS2_DEN"
+
+# Do not read wavefunctions
+getwfk 0
+irdwfk 0
+
+ndtset 2 jdtset 3 4
+
+# DATASET 3: Density of states
+#********************************************
+kptopt3    3
+iscf3     -3
+tolwfr3    1.0d-10
+nband3     20
+dosdeltae3 0.0069986 eV
+prtdos3    3
+prtdosm3   1
+
+# DATASET 4: Electronic band structure
+#********************************************
+prtden4    0
+tolwfr4    1.0d-8
+nband4    20
+iscf4     -2
+kptopt4   -3
+ndivsm4    10
+kptbounds4
+ 0.00000000000000 0.00000000000000 0.0
+ 0.50000000000000 0.00000000000000 0.0
+ 0.33333333333333 0.33333333333333 0.0
+ 0.00000000000000 0.00000000000000 0.0
