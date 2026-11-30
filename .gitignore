@@ -25,6 +25,10 @@ abo_*
 abo.*
 ab.abo
 ab.abo*
+ab_scf.abo
+ab_scfo_*
+ab_nscf.abo
+ab_nscfo_*
 out
 *.xsf
 *.cube
