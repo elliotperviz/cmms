@@ -17,7 +17,7 @@ pseudos "c.psp8"
 
 # Definition of the plane wave basis set
 ecut 500 eV
-dilatmx 1.1
+ecutsm 0.5
 
 # Definition of the k-point grid
 kptopt 1

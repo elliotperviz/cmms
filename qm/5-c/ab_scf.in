@@ -30,7 +30,7 @@ xred
 
 # Definition of the plane wave basis set
 ecut 500 eV
-dilatmx 1.1
+ecutsm 0.5
 
 # Definition of the k-point grid
 kptopt 1
@@ -49,7 +49,7 @@ tsmear 0.01      # with smearing (in Ha)
 ixc 11
 
 # van-der-Waals correction
-#vdw_xc      6
+#vdw_xc      6    # DFT-D3
 #vdw_tol     1e-8
 #vdw_tol_3bt 1e-5
 
@@ -71,7 +71,7 @@ optcell1   9
 ionmov1    2
 ntime1     300
 tolmxf1    5.0d-5 #Ha/Bohr
-ecutsm1    0.5
+dilatmx1   1.1
 
 # DATASET 2: SCF calculation
 #********************************************

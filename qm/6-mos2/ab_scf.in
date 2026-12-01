@@ -31,7 +31,7 @@ xcart
 
 # Definition of the plane wave basis set
 ecut 500 eV        # Maximal kinetic energy cut-off, in eV
-dilatmx 1.1
+ecutsm 0.5
 
 # Definition of the k-point grid
 kptopt 1           # Automatic generation of k-points on a symmetry reduced mesh
@@ -76,7 +76,7 @@ optcell1   9
 ionmov1    2
 ntime1     300
 tolmxf1    5.0d-5 #Ha/Bohr
-ecutsm1    0.5
+dilatmx1   1.1
 
 # DATASET 2: SCF calculation
 #********************************************
