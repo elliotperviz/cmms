@@ -28,7 +28,7 @@ echo "MPI processes:       ${NPROC}"
 echo "=================================================="
 
 # Copy calculation directory to local storage
-cp -a "${ORIG_DIR}/." "${WORK_DIR}/"
+rsync -aL "${ORIG_DIR}/." "${WORK_DIR}/"
 
 # Run ABINIT from local storage
 cd "${WORK_DIR}"
@@ -48,7 +48,7 @@ cd "${ORIG_DIR}"
 # Copy calculation files back
 echo "Copying files back to ${ORIG_DIR}"
 
-if cp -a "${WORK_DIR}/." "${ORIG_DIR}/"; then
+if rsync -a --exclude='*.psp8' "${WORK_DIR}/" "${ORIG_DIR}/"; then
     rm -rf -- "${WORK_DIR}"
 else
     echo "ERROR: Failed to copy files back." >&2

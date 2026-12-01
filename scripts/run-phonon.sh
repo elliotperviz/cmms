@@ -31,7 +31,7 @@ conda activate abinit
 for i in $list; do
     (
         cd "$i"
-        abinit ab.in | tee out
+        abinit_local ab.in | tee out
     )
 done
 
