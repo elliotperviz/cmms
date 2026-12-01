@@ -65,12 +65,13 @@ ndtset 2 jdtset 1 2
  ionmov1   2
  ntime1    300
  tolmxf1   5.0d-5
+ prtwf1    1
 
 #DATASET 2: static SCF
 #################################
   getcell2 1
   getxred2 1
+   getwfk2 1
    prtden2 1
-   prtwf2  1
 prtposcar2 1
    prtelf2 1

@@ -72,10 +72,12 @@ optcell1   9
 ionmov1    2
 ntime1     300
 tolmxf1    5.0d-5 #Ha/Bohr
+prtwf1     1
 
 # DATASET 2: SCF calculation
 #********************************************
 getcell2   1
 getxred2   1
+getwfk2    1
 prtden2    1
 prtposcar2 1
