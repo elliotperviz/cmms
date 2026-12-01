@@ -3,7 +3,7 @@
 gcc movavg.c -o movavg -lm
 gfortran -o ave ave.f90
 gfortran -o rdf rdf.f90
-chmod +x rdf_pp.sh abinit_local shift_dos.sh run-phonon.sh postproc-phonon.sh
+chmod +x rdf_pp.sh abinit_local compute_gap.py shift_dos.sh plot-bands.py run-phonon.sh postproc-phonon.sh
 
 # Find script path
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"

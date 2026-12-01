@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 
+# Backup script in case xmgrace is not working
+
 import argparse
 import re
 from pathlib import Path
