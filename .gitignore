@@ -35,6 +35,7 @@ out
 *.xsf
 *.cube
 DOS_TOTAL_SHIFTED
+DOS_AT*_SHIFTED
 
 # -------------------------
 # Phonopy output files

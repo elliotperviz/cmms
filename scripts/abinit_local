@@ -2,11 +2,60 @@
 
 set -euo pipefail
 
-# Original working directory
-ORIG_DIR="$(pwd -P)"
+# Locate wrapper and associated documentation
+SCRIPT_DIR="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"
+HELP_FILE="${SCRIPT_DIR}/abinit_local_readme"
+
+# Print usage
+usage() {
+    echo "Usage: abinit_local INPUT_FILE [ABINIT_OPTIONS]"
+    echo "       abinit_local -h | --help"
+}
+
+# Print full documentation
+show_help() {
+    if [[ -r "${HELP_FILE}" ]]; then
+        cat "${HELP_FILE}"
+    else
+        usage
+        echo
+        echo "WARNING: Help file not found: ${HELP_FILE}" >&2
+    fi
+}
+
+# Process command-line arguments before checking dependencies
+if [[ $# -eq 0 ]]; then
+    usage >&2
+    exit 1
+fi
+
+case "$1" in
+    -h|--help)
+        show_help
+        exit 0
+        ;;
+esac
 
 # Locate ABINIT executable
-ABINIT_BIN="$(command -v abinit)"
+if ! ABINIT_BIN="$(command -v abinit)"; then
+    echo "ERROR: ABINIT executable not found in PATH." >&2
+    echo "Activate the ABINIT Conda environment using:" >&2
+    echo >&2
+    echo "    conda activate abinit" >&2
+    echo >&2
+    exit 127
+fi
+
+# Check required dependencies
+for CMD in rsync python3; do
+    if ! command -v "${CMD}" >/dev/null 2>&1; then
+        echo "ERROR: Required executable '${CMD}' not found in PATH." >&2
+        exit 127
+    fi
+done
+
+# Original working directory
+ORIG_DIR="$(pwd -P)"
 
 # Number of MPI processes (default: 1)
 NPROC="${ABINIT_NPROC:-1}"
@@ -17,8 +66,85 @@ if ! [[ "${NPROC}" =~ ^[1-9][0-9]*$ ]]; then
     exit 1
 fi
 
+# Check MPI launcher if parallel execution is requested
+if [[ "${NPROC}" -gt 1 ]]; then
+    if ! command -v mpirun >/dev/null 2>&1; then
+        echo "ERROR: MPI launcher 'mpirun' not found in PATH." >&2
+        exit 127
+    fi
+fi
+
+# Validate input file
+INPUT_FILE="$1"
+
+if [[ ! -f "${INPUT_FILE}" ]]; then
+    echo "ERROR: Input file '${INPUT_FILE}' not found." >&2
+    exit 1
+fi
+
+if [[ "${INPUT_FILE}" != "$(basename "${INPUT_FILE}")" ]]; then
+    echo "ERROR: Specify the input filename without a directory path." >&2
+    exit 1
+fi
+
+# Protect the original input file
+EXCLUDES=(--exclude="/${INPUT_FILE}")
+
+# Protect all original symbolic links
+while IFS= read -r -d '' LINK; do
+    REL_PATH="${LINK#./}"
+    EXCLUDES+=(--exclude="/${REL_PATH}")
+done < <(find . -type l -print0)
+
 # Create a unique local working directory
 WORK_DIR="$(mktemp -d "/tmp/abinit_$(id -un)_XXXXXXXX")"
+
+# Track whether initial staging completed
+STAGED=0
+
+# Copy-back and cleanup function
+cleanup() {
+    local EXIT_CODE=$?
+
+    # Prevent repeated execution and interruption during copy-back
+    trap - EXIT
+    trap '' INT TERM
+
+    cd "${ORIG_DIR}"
+
+    if [[ "${STAGED}" -eq 1 ]]; then
+
+        echo
+        echo "Copying files back to ${ORIG_DIR}"
+
+        if rsync -a "${EXCLUDES[@]}" \
+            "${WORK_DIR}/" "${ORIG_DIR}/"; then
+
+            echo "Removing temporary directory: ${WORK_DIR}"
+            rm -rf -- "${WORK_DIR}"
+
+        else
+            echo "ERROR: Failed to copy files back." >&2
+            echo "Files retained in ${WORK_DIR}" >&2
+            EXIT_CODE=1
+        fi
+
+    else
+        echo "Initial staging incomplete."
+        echo "Files retained in ${WORK_DIR}"
+    fi
+
+    echo "=================================================="
+    echo "ABINIT exit code: ${EXIT_CODE}"
+    echo "=================================================="
+
+    exit "${EXIT_CODE}"
+}
+
+# Register signal and exit handlers
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
 
 echo "=================================================="
 echo "ABINIT local execution"
@@ -28,7 +154,43 @@ echo "MPI processes:       ${NPROC}"
 echo "=================================================="
 
 # Copy calculation directory to local storage
-rsync -aL "${ORIG_DIR}/." "${WORK_DIR}/"
+# Dereference symbolic links
+rsync -aL "${ORIG_DIR}/" "${WORK_DIR}/"
+
+STAGED=1
+
+# Resolve external relative paths in the temporary input file
+python3 - "${ORIG_DIR}" "${WORK_DIR}/${INPUT_FILE}" <<'PY'
+import sys
+import re
+from pathlib import Path
+
+orig_dir = Path(sys.argv[1])
+input_file = Path(sys.argv[2])
+
+pattern = re.compile(
+    r'(?P<quote>["\'])'
+    r'(?P<prefix>abifile:)?'
+    r'(?P<path>(?:\./)?\.\./[^"\']+)'
+    r'(?P=quote)'
+)
+
+def resolve_path(match):
+    quote = match.group("quote")
+    prefix = match.group("prefix") or ""
+    relative_path = match.group("path")
+
+    absolute_path = (orig_dir / relative_path).resolve()
+
+    print(f"Resolving dependency: {relative_path}")
+    print(f"                  -> {absolute_path}")
+
+    return f"{quote}{prefix}{absolute_path}{quote}"
+
+content = input_file.read_text()
+content = pattern.sub(resolve_path, content)
+input_file.write_text(content)
+PY
 
 # Run ABINIT from local storage
 cd "${WORK_DIR}"
@@ -42,22 +204,5 @@ else
     "${ABINIT_BIN}" "$@" || EXIT_CODE=$?
 fi
 
-# Return to original directory
-cd "${ORIG_DIR}"
-
-# Copy calculation files back
-echo "Copying files back to ${ORIG_DIR}"
-
-if rsync -a --exclude='*.psp8' "${WORK_DIR}/" "${ORIG_DIR}/"; then
-    rm -rf -- "${WORK_DIR}"
-else
-    echo "ERROR: Failed to copy files back." >&2
-    echo "Files retained in ${WORK_DIR}" >&2
-    exit 1
-fi
-
-echo "=================================================="
-echo "ABINIT exit code: ${EXIT_CODE}"
-echo "=================================================="
-
+# EXIT trap automatically handles copy-back and cleanup
 exit "${EXIT_CODE}"

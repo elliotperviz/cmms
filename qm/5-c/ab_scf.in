@@ -31,6 +31,7 @@ xred
 # Definition of the plane wave basis set
 ecut 500 eV
 ecutsm 0.5
+dilatmx 1.1
 
 # Definition of the k-point grid
 kptopt 1
@@ -71,7 +72,6 @@ optcell1   9
 ionmov1    2
 ntime1     300
 tolmxf1    5.0d-5 #Ha/Bohr
-dilatmx1   1.1
 
 # DATASET 2: SCF calculation
 #********************************************

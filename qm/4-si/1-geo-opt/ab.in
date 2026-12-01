@@ -35,7 +35,9 @@ xred
   0.0000000000000000  0.0000000000000000  0.0000000000000000
 
 #Definition of the planewave basis set
-ecut  500.0  eV      
+ecut  500.0  eV
+ecutsm 0.5
+dilatmx 1.1
 
 #Definition of the k-point grid
 kptopt 1          # Option for the automatic generation of k points, taking
@@ -59,8 +61,6 @@ ndtset 2 jdtset 1 2
 
 #DATASET 1: geometry optimization
 #################################
- dilatmx1  1.1
- ecutsm1   0.5
  optcell1  2
  ionmov1   2
  ntime1    300

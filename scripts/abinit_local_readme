@@ -1,72 +1,183 @@
-# ABINIT local execution wrapper
+ABINIT_LOCAL(1)          User Commands          ABINIT_LOCAL(1)
 
-## Purpose
+NAME
+    abinit_local - execute ABINIT calculations on local storage
 
-The NFS-mounted home directories do not support the file locking required by ROMIO when writing NetCDF files.
+SYNOPSIS
+    abinit_local INPUT_FILE [ABINIT_OPTIONS]
 
-The `abinit_local` wrapper circumvents this limitation by:
+    abinit_local -h | --help
 
-1. Creating a unique working directory in `/tmp`.
-2. Copying the contents of the current calculation directory to local storage.
-3. Executing ABINIT within the temporary directory.
-4. Copying the calculation files back to the original directory.
-5. Removing the temporary directory.
+DESCRIPTION
+    The NFS-mounted home directories do not support the file
+    locking required by ROMIO when writing NetCDF files.
 
-Each temporary directory contains the username and a randomly generated suffix, preventing conflicts between users and simultaneous calculations.
+    The abinit_local wrapper circumvents this limitation by
+    executing ABINIT calculations on local storage.
 
-## Serial execution
+    The wrapper performs the following operations:
 
-Instead of running:
+        1. Creates a unique working directory in /tmp.
+        2. Copies the calculation directory to local storage.
+        3. Dereferences symbolic links during copying.
+        4. Resolves external relative paths in the temporary
+           ABINIT input file.
+        5. Executes ABINIT within the temporary directory.
+        6. Copies the calculation files back to the original
+           directory.
+        7. Removes the temporary directory.
 
-```bash
-abinit ab.in
-```
+    Each temporary directory contains the username and a randomly
+    generated suffix, preventing conflicts between users and
+    simultaneous calculations.
 
-run:
+    The original ABINIT input file and symbolic links are
+    preserved.
 
-```bash
-abinit_local ab.in
-```
+OPTIONS
+    -h, --help
+        Display this documentation and exit. Activation of the
+        ABINIT Conda environment is not required.
 
-## Parallel execution
+    INPUT_FILE
+        ABINIT input filename. The file must be located in the
+        current working directory.
 
-Specify the number of MPI processes using the `ABINIT_NPROC` environment variable:
+    ABINIT_OPTIONS
+        Additional command-line arguments passed directly to
+        ABINIT.
 
-```bash
-ABINIT_NPROC=8 abinit_local ab.in
-```
+ENVIRONMENT
+    ABINIT_NPROC
+        Number of MPI processes used for the calculation.
+        Must be a positive integer.
 
-**Do not launch the wrapper using `mpirun`:**
+        Default: 1
 
-```bash
-# INCORRECT
-mpirun -np 8 abinit_local ab.in
+REQUIREMENTS
+    The following executables must be available in PATH:
 
-# CORRECT
-ABINIT_NPROC=8 abinit_local ab.in
-```
+        abinit
+        rsync
+        python3
 
-The wrapper invokes `mpirun` internally. Launching the wrapper itself with `mpirun` would create multiple independent calculations.
+    Parallel calculations additionally require:
 
-If `ABINIT_NPROC` is not specified, the calculation runs serially.
+        mpirun
 
-## Sequential SCF and NSCF calculations
+    Activate the ABINIT Conda environment before executing
+    calculations:
 
-```bash
-ABINIT_NPROC=8 abinit_local ab_scf.in &&
-ABINIT_NPROC=8 abinit_local ab_nscf.in
-```
+        conda activate abinit
 
-The NSCF calculation starts only if the SCF calculation exits successfully.
+EXAMPLES
+    Serial execution:
 
-## Important usage notes
+        abinit_local ab.in
 
-- Launch the wrapper from the directory containing the calculation input files.
-- All files in the current directory are copied to temporary storage.
-- Use separate calculation directories for simultaneous calculations.
-- Ensure that the number of MPI processes is compatible with the parallelisation parameters specified in the ABINIT input.
-- Symbolic links are preserved. Files accessed through links pointing to NFS remain on NFS.
-- Existing output files may be overwritten.
-- Calculation files are copied back even if ABINIT terminates with an error.
-- If copying the results back fails, the temporary directory is retained and its location is reported.
-- The wrapper is intended for single-node execution.
+    Parallel execution using eight MPI processes:
+
+        ABINIT_NPROC=8 abinit_local ab.in
+
+    Sequential SCF and NSCF calculations:
+
+        ABINIT_NPROC=8 abinit_local ab_scf.in &&
+        ABINIT_NPROC=8 abinit_local ab_nscf.in
+
+    The NSCF calculation starts only if the SCF calculation
+    exits successfully.
+
+    Display documentation:
+
+        abinit_local --help
+
+PARALLEL EXECUTION
+    Do not launch the wrapper using mpirun directly.
+
+    INCORRECT:
+
+        mpirun -np 8 abinit_local ab.in
+
+    CORRECT:
+
+        ABINIT_NPROC=8 abinit_local ab.in
+
+    The wrapper invokes mpirun internally. Launching the wrapper
+    itself with mpirun would create multiple independent
+    calculations.
+
+FILE DEPENDENCIES
+    Symbolic links within the calculation directory are
+    dereferenced when copying files to local storage. The
+    original symbolic links are protected during copy-back.
+
+    Quoted external relative paths in the ABINIT input file
+    beginning with ../ or ./../ are automatically converted
+    to absolute paths in the temporary input file.
+
+    For example:
+
+        structure "abifile:../1-geo-opt/abo_DS2_GSR.nc"
+        getden_filepath "../1-geo-opt/abo_DS2_DEN"
+        getwfk_filepath "../1-geo-opt/abo_DS2_WFK"
+
+    These dependencies are accessed from their original
+    locations on NFS.
+
+    The original ABINIT input file is not modified.
+
+INTERRUPTED CALCULATIONS
+    If a calculation is interrupted using Ctrl+C (SIGINT),
+    the wrapper attempts to copy the current calculation files
+    back before removing the temporary directory.
+
+    SIGTERM is also handled.
+
+    Recovered files may be incomplete or unsuitable for
+    restarting a calculation if ABINIT was interrupted while
+    writing them.
+
+    Forced termination using SIGKILL, system crashes and power
+    failures cannot be handled.
+
+    If copying the calculation files back fails, the temporary
+    directory is retained and its location is reported.
+
+EXIT STATUS
+    0       Successful execution.
+    1       Wrapper error or copy-back failure.
+    127     Required executable not found.
+    130     Interrupted by SIGINT (Ctrl+C).
+    143     Terminated by SIGTERM.
+
+    Other exit codes returned by ABINIT or its MPI launcher
+    are propagated by the wrapper.
+
+NOTES
+    Launch the wrapper from the directory containing the
+    calculation input files.
+
+    All files in the current calculation directory are copied
+    to temporary storage.
+
+    Use separate calculation directories for simultaneous
+    calculations.
+
+    Ensure that the number of MPI processes is compatible with
+    the parallelisation parameters specified in the ABINIT
+    input file.
+
+    Existing output files may be overwritten.
+
+    Calculation files are copied back even if ABINIT terminates
+    with an error.
+
+    If initial staging is interrupted or fails, the temporary
+    directory is retained.
+
+    The wrapper is intended for single-node execution.
+
+SEE ALSO
+    abinit, mpirun, rsync, bash, signal(7)
+
+ABINIT_LOCAL             User Commands          ABINIT_LOCAL(1)

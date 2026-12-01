@@ -8,6 +8,7 @@ chksymbreak 0
 
 prtden 1
 prtwf 1
+prtdos 2
 
 # Read optimised PBE ground state
 structure "abifile:../1-geo-opt/abo_DS2_GSR.nc"
@@ -19,6 +20,8 @@ pseudos "si.psp8"
 
 #Definition of the planewave basis set
 ecut  500 eV      # Maximal kinetic energy cut-off, in Hartree
+ecutsm 0.5
+dilatmx 1.1
 nband 20
 
 #Definition of the k-point grid

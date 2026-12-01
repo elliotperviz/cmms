@@ -40,4 +40,3 @@ fi
 conda deactivate
 
 exit 0
-

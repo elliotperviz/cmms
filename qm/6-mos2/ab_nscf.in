@@ -18,6 +18,7 @@ pseudos "mo.psp8, s.psp8"
 # Definition of the plane wave basis set
 ecut 500 eV        # Maximal kinetic energy cut-off, in eV
 ecutsm 0.5
+dilatmx 1.1
 
 # Definition of the k-point grid
 kptopt 1           # Automatic generation of k-points on a symmetry reduced mesh
