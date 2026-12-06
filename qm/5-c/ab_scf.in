@@ -33,6 +33,9 @@ ecut 500 eV
 ecutsm 0.5
 dilatmx 1.1
 
+# Exchange correlation
+ixc 11
+
 # Definition of the k-point grid
 kptopt 1
 ngkpt 3 3 1
@@ -45,9 +48,6 @@ toldfe 1.0d-8 eV
 diemac 1000000
 occopt 3         # Occupations according to the Fermi-Dirac distribution
 tsmear 0.01      # with smearing (in Ha)
-
-# Exchange correlation
-ixc 11
 
 # van-der-Waals correction
 #vdw_xc      6    # DFT-D3

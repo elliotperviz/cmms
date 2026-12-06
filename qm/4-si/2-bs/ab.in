@@ -23,14 +23,14 @@ irdwfk 0
 pseudos "si.psp8"
 
 #Definition of the planewave basis set
-ecut  500 eV      # Maximal kinetic energy cut-off, in Hartree
+ecut  400 eV      # Maximal kinetic energy cut-off, in Hartree
 ecutsm 0.5
 dilatmx 1.1
 
 #Definition of the k-point grid
 kptopt 1          # Option for the automatic generation of k points, taking
                   # into account the symmetry
-ngkpt 4 4 4       # This is a 4x4x4 grid based on the primitive vectors
+ngkpt 3 3 3       # This is a 4x4x4 grid based on the primitive vectors
 nshiftk 1
 shiftk 0 0 0
 
@@ -50,7 +50,7 @@ ndtset 2 jdtset 1 2
 #DATASET1 : Density of states
 #*****************************************************
      iscf1   -2            # Non-SCF calculation, read density and compute at specified k-points for a fixed potential
-   tolwfr1    1.0d-10      # Convergence tolerance for largest squared residual over all bands and k-points
+   tolwfr1    1.0d-8       # Convergence tolerance for largest squared residual over all bands and k-points
     nband1    20
    kptopt1    3            # Full k-point grid, no symmetry reductions
 dosdeltae1    0.0069986 eV # Linear grid resolution (energy increment) for computation of DOS (non-zero prtdos)
@@ -60,7 +60,7 @@ dosdeltae1    0.0069986 eV # Linear grid resolution (energy increment) for compu
 #DATASET2 : Electronic Band Structure
 #********************************************
   iscf2     -2
-  tolwfr2   1.0d-10
+  tolwfr2   1.0d-8
   nband2    20
   kptopt2   -11            # kptopt < 0 specifies non-SCF BS calculation, and abs(kptopt) gives number of segments
   ndivsm2   10             # number of divisions of the smallest segment of the high symmetry path

@@ -34,6 +34,9 @@ ecut 500 eV        # Maximal kinetic energy cut-off, in eV
 ecutsm 0.5
 dilatmx 1.1
 
+# Exchange correlation
+ixc 11
+
 # Definition of the k-point grid
 kptopt 1           # Automatic generation of k-points on a symmetry reduced mesh
 ngkpt 3 3 1        # This is an 3x3x1 grid based on the primitive vectors
@@ -50,9 +53,6 @@ diemac 12.0       # Although this is not mandatory, it is worth to
                   # Here, we follow the prescriptions for molecules
                   # in a big box
 occopt 1          # Semiconductor occupation
-
-# Exchange correlation
-ixc 11
 
 # van-der-Waals correction
 #vdw_xc      6    # DFT-D3

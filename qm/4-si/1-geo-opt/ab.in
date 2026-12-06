@@ -10,14 +10,14 @@ prtgeo 2
 prtden 0
 prtwf 0
 
-#Definition of the unit cell
+# Definition of the unit cell
 acell 1.0 1.0 1.0 Angstrom
 rprim
      0.0000000000000000    2.7218511864697263    2.7218511864697263
      2.7218511864697263    0.0000000000000000    2.7218511864697263
      2.7218511864697263    2.7218511864697263    0.0000000000000000
 
-#Definition of the atom types
+# Definition of the atom types
 ntypat 1          # There is only one type of atom
 znucl 14          # The keyword "znucl" refers to the atomic number of the 
                   # possible type(s) of atom. The pseudopotential(s) 
@@ -25,28 +25,30 @@ znucl 14          # The keyword "znucl" refers to the atomic number of the
                   # to the type(s) of atom. Here, the only type is Silicon.
 pseudos "si.psp8" # Specify the corresponding pseudopotential file
 
-#Definition of the atoms
+# Definition of the atoms
 natom 2             
 typat 1 1
 #typat 2*1
-#     Si
 xred              
   0.2500000000000000  0.2500000000000000  0.2500000000000000
   0.0000000000000000  0.0000000000000000  0.0000000000000000
 
-#Definition of the planewave basis set
-ecut  500.0  eV
+# Definition of the planewave basis set
+ecut  400.0  eV   # Maximal kinetic energy cut-off, in eV
 ecutsm 0.5
 dilatmx 1.1
 
-#Definition of the k-point grid
+# Exchange correlation
+ixc 11            # PBE-GGA
+
+# Definition of the k-point grid
 kptopt 1          # Option for the automatic generation of k points, taking
                   # into account the symmetry
-ngkpt 4 4 4       # This is a 4x4x4 grid based on the primitive vectors
+ngkpt 3 3 3       # This is a 3x3x3 grid based on the primitive vectors
 nshiftk 1         # of the reciprocal space (that form a BCC lattice !),
 shiftk 0 0 0
 
-#Definition of the SCF procedure
+# Definition of the SCF procedure
 nstep 100         # Maximal number of SCF cycles
 toldfe 1.0d-8 eV  # Will stop when, twice in a row, the difference 
                   # between two consecutive evaluations of total energy 
@@ -59,7 +61,7 @@ diemac 12.0       # Although this is not mandatory, it is worth to
 
 ndtset 2 jdtset 1 2
 
-#DATASET 1: geometry optimization
+# DATASET 1: geometry optimization
 #################################
  optcell1  2
  ionmov1   2
@@ -67,7 +69,7 @@ ndtset 2 jdtset 1 2
  tolmxf1   5.0d-5
  prtwf1    1
 
-#DATASET 2: static SCF
+# DATASET 2: static SCF
 #################################
   getcell2 1
   getxred2 1
