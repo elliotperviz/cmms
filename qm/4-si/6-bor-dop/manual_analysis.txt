@@ -1,3 +1,5 @@
+# Manual analysis, when writing the documentation of for this example
+
 awk '
 !/^#/ && NF >= 6 {
     E = $1
@@ -11,4 +13,22 @@ END {
 
 (equally the above awk command could just take the specific p-column ($4) to help make a similar comparison as in the python script)
 
-gnuplot> plot "ab_nscfo_DS3_DOS_TOTAL" u 1:2 w l, "reconstructed_dos.dat" u 1:2 w l
+
+In gnuplot:
+
+Ha = 27.211386245988
+Ef = 0.15833787
+ 
+set xlabel "E - E_F (eV)"
+set ylabel "DOS (states/eV)"
+ 
+set xrange [-2:2]
+set yrange [0:*]
+ 
+plot \
+    "ab_nscfo_DS3_DOS_TOTAL" \
+    using (($1-Ef)*Ha):($2/Ha) \
+    with lines lw 2 title "Total DOS", \
+    "reconstructed_dos.dat" \
+    using (($1-Ef)*Ha):($2/Ha) \
+    with lines lw 2 title "Reconstructed DOS"
