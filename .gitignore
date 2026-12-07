@@ -37,6 +37,7 @@ out
 DOS_TOTAL_SHIFTED
 DOS_AT*_SHIFTED
 pdos.pdf
+*.log*
 
 # -------------------------
 # Phonopy output files

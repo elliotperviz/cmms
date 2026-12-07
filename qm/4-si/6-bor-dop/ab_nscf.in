@@ -36,7 +36,6 @@ diemac 1000000    # Boron-doped silicon is metallic at high concentration
 occopt 3          # Occupations according to the Fermi-Dirac distribution
 tsmear 0.01       # Physical temperature (in K), however if occopt = 4,5,6 or 7
                   # then tsmear is only a convergence parameter
-
 nband 32
 
 # Read converged electronic density
@@ -47,7 +46,7 @@ getwfk 0
 irdwfk 0
 
 #ndtset 2 jdtset 3 4
-ndtset 1 jdtset 3
+ndtset 2 jdtset 3 4
 
 # DATASET 3 : non scf calculation: GS WF in the whole BZ
 #*****************************************************
@@ -56,7 +55,6 @@ iscf3     -3
 tolwfr3    1.0d-6       # Convergence tolerance for largest squared residual over all bands and k-points
 dosdeltae3 0.0069986 eV # Linear grid resolution (energy increment) for computation of DOS (non-zero prtdos)
 prtdos3    3            # Total DOS (with atomic decomposition into l quantum numbers)
-prtdosm    1            # Enable M-resolved partial DOS
 
 # DATASET 4 : Electronic Band Structure
 #********************************************

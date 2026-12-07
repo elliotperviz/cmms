@@ -59,6 +59,7 @@ diemac 1000000    # Boron-doped silicon is metallic at high concentration
 occopt 3          # Occupations according to the Fermi-Dirac distribution
 tsmear 0.01       # Physical temperature (in K), however if occopt = 4,5,6 or 7
                   # then tsmear is only a convergence parameter
+nband 32
 
 ndtset 2 jdtset 1 2
 
