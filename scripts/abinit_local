@@ -87,6 +87,9 @@ if [[ "${INPUT_FILE}" != "$(basename "${INPUT_FILE}")" ]]; then
     exit 1
 fi
 
+# Derive log filename from input filename
+LOG_FILE="${INPUT_FILE%.*}.log"
+
 # Protect the original input file
 EXCLUDES=(--exclude="/${INPUT_FILE}")
 
@@ -195,13 +198,32 @@ PY
 # Run ABINIT from local storage
 cd "${WORK_DIR}"
 
+# Archive existing log file using ABINIT-style numbering
+if [[ -f "${LOG_FILE}" ]]; then
+    LOG_INDEX=1
+
+    while true; do
+        printf -v LOG_ARCHIVE '%s%04d' "${LOG_FILE}" "${LOG_INDEX}"
+
+        if [[ ! -e "${LOG_ARCHIVE}" ]]; then
+            break
+        fi
+
+        LOG_INDEX=$((LOG_INDEX + 1))
+    done
+
+    echo "Archiving previous log: ${LOG_FILE} -> ${LOG_ARCHIVE}"
+    mv -- "${LOG_FILE}" "${LOG_ARCHIVE}"
+fi
+
 EXIT_CODE=0
 
 if [[ "${NPROC}" -gt 1 ]]; then
     mpirun -np "${NPROC}" "${ABINIT_BIN}" "$@" \
-        || EXIT_CODE=$?
+        2>&1 | tee "${LOG_FILE}" || EXIT_CODE=$?
 else
-    "${ABINIT_BIN}" "$@" || EXIT_CODE=$?
+    "${ABINIT_BIN}" "$@" \
+        2>&1 | tee "${LOG_FILE}" || EXIT_CODE=$?
 fi
 
 # EXIT trap automatically handles copy-back and cleanup
