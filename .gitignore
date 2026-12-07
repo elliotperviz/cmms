@@ -36,6 +36,7 @@ out
 *.cube
 DOS_TOTAL_SHIFTED
 DOS_AT*_SHIFTED
+pdos.pdf
 
 # -------------------------
 # Phonopy output files

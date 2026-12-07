@@ -1,0 +1,14 @@
+awk '
+!/^#/ && NF >= 6 {
+    E = $1
+    dos[E] += $2 + $3 + $4 + $5 + $6
+}
+END {
+    for (E in dos)
+        printf "%.8f %.8f\n", E, dos[E]
+}
+' ab_nscfo_DS3_DOS_AT* | sort -g -k1,1 > reconstructed_dos.dat
+
+(equally the above awk command could just take the specific p-column ($4) to help make a similar comparison as in the python script)
+
+gnuplot> plot "ab_nscfo_DS3_DOS_TOTAL" u 1:2 w l, "reconstructed_dos.dat" u 1:2 w l

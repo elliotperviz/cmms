@@ -1,0 +1,70 @@
+# Boron-doped crystalline silicon 
+#
+# General parameters
+tolsym 1e-6
+
+chkprim 0
+chksymbreak 0
+
+prtden 0
+prtwf 0
+
+# Read optimised crystal structure
+structure "abifile:ab_scfo_DS2_GSR.nc"
+
+# Pseudopotential(s)
+pseudos "si.psp8, b.psp8"
+
+# Definition of the planewave basis set
+ecut  400 eV      # Maximal kinetic energy cut-off, in eV
+ecutsm 0.5
+dilatmx 1.1
+
+# Exchange correlation
+ixc 11            # PBE-GGA
+
+# Definition of the k-point grid
+kptopt 1          # Option for the automatic generation of k points, taking
+                  # into account the symmetry
+ngkpt 3 3 3       # This is a 3x3x3 grid based on the primitive vectors
+nshiftk 1
+shiftk 0 0 0
+
+# Definition of the SCF procedure
+nstep 100         # Maximal number of SCF cycles
+diemac 1000000    # Boron-doped silicon is metallic at high concentration
+occopt 3          # Occupations according to the Fermi-Dirac distribution
+tsmear 0.01       # Physical temperature (in K), however if occopt = 4,5,6 or 7
+                  # then tsmear is only a convergence parameter
+
+nband 32
+
+# Read converged electronic density
+getden_filepath "ab_scfo_DS2_DEN"
+
+# Do not read wavefunctions
+getwfk 0
+irdwfk 0
+
+#ndtset 2 jdtset 3 4
+ndtset 1 jdtset 3
+
+# DATASET 3 : non scf calculation: GS WF in the whole BZ
+#*****************************************************
+kptopt3    3            # Full k-point grid, no symmetry reductions
+iscf3     -3
+tolwfr3    1.0d-6       # Convergence tolerance for largest squared residual over all bands and k-points
+dosdeltae3 0.0069986 eV # Linear grid resolution (energy increment) for computation of DOS (non-zero prtdos)
+prtdos3    3            # Total DOS (with atomic decomposition into l quantum numbers)
+prtdosm    1            # Enable M-resolved partial DOS
+
+# DATASET 4 : Electronic Band Structure
+#********************************************
+tolwfr4   1.0d-6
+iscf4     -2
+kptopt4   -2            # kptopt < 0 specifies non-SCF BS calculation, and abs(kptopt) gives number of segments
+ndivsm4   10            # number of divisions of the smallest segment of the high symmetry path
+kptbounds4              # Specify only a specific segment of the high symmetry path
+ 0.0000  0.0000  0.0000  ! Gamma
+ 0.0000  0.5000  0.0000  ! X_conv
+ 0.0000  1.0000  0.0000  ! Gamma'

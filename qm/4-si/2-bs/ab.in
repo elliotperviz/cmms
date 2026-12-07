@@ -49,31 +49,31 @@ ndtset 2 jdtset 1 2
 
 #DATASET1 : Density of states
 #*****************************************************
-     iscf1   -2            # Non-SCF calculation, read density and compute at specified k-points for a fixed potential
-   tolwfr1    1.0d-8       # Convergence tolerance for largest squared residual over all bands and k-points
-    nband1    20
-   kptopt1    3            # Full k-point grid, no symmetry reductions
-dosdeltae1    0.0069986 eV # Linear grid resolution (energy increment) for computation of DOS (non-zero prtdos)
-   prtdos1    3            # Atom-projected angular momentum decomposed DOS (LDOS) (l quantum number)
-  prtdosm1    1            # Also, activate m-decomposition (l,m unique states)
+iscf1     -2            # Non-SCF calculation, read density and compute at specified k-points for a fixed potential
+tolwfr1    1.0d-8       # Convergence tolerance for largest squared residual over all bands and k-points
+nband1     20
+kptopt1    3            # Full k-point grid, no symmetry reductions
+dosdeltae1 0.0069986 eV # Linear grid resolution (energy increment) for computation of DOS (non-zero prtdos)
+prtdos1    3            # Atom-projected angular momentum decomposed DOS (LDOS) (l quantum number)
+prtdosm1   1            # Also, activate m-decomposition (l,m unique states)
 
 #DATASET2 : Electronic Band Structure
 #********************************************
-  iscf2     -2
-  tolwfr2   1.0d-8
-  nband2    20
-  kptopt2   -11            # kptopt < 0 specifies non-SCF BS calculation, and abs(kptopt) gives number of segments
-  ndivsm2   10             # number of divisions of the smallest segment of the high symmetry path
-  kptbounds2               # Specify the high symmetry path in the BZ 
-   0.0000   0.0000   0.0000   ! \Gamma
-   0.5000   0.0000   0.5000   ! X
-   0.5000   0.2500   0.7500   ! W
-   0.3750   0.3750   0.7500   ! K
-   0.0000   0.0000   0.0000   ! \Gamma
-   0.5000   0.5000   0.5000   ! L
-   0.6250   0.2500   0.6250   ! U
-   0.5000   0.2500   0.7500   ! W
-   0.5000   0.5000   0.5000   ! L
-   0.3750   0.3750   0.7500   ! K
-   0.6250   0.2500   0.6250   ! U
-   0.5000   0.0000   0.5000   ! X
+iscf2     -2
+tolwfr2   1.0d-8
+nband2    20
+kptopt2   -11           # kptopt < 0 specifies non-SCF BS calculation, and abs(kptopt) gives number of segments
+ndivsm2   10            # number of divisions of the smallest segment of the high symmetry path
+kptbounds2              # Specify the high symmetry path in the BZ 
+ 0.0000   0.0000   0.0000   ! \Gamma
+ 0.5000   0.0000   0.5000   ! X
+ 0.5000   0.2500   0.7500   ! W
+ 0.3750   0.3750   0.7500   ! K
+ 0.0000   0.0000   0.0000   ! \Gamma
+ 0.5000   0.5000   0.5000   ! L
+ 0.6250   0.2500   0.6250   ! U
+ 0.5000   0.2500   0.7500   ! W
+ 0.5000   0.5000   0.5000   ! L
+ 0.3750   0.3750   0.7500   ! K
+ 0.6250   0.2500   0.6250   ! U
+ 0.5000   0.0000   0.5000   ! X

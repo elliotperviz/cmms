@@ -46,8 +46,9 @@ shiftk 0 0 0
 nstep 200
 toldfe 1.0d-8 eV
 diemac 1000000
-occopt 3         # Occupations according to the Fermi-Dirac distribution
-tsmear 0.01      # with smearing (in Ha)
+occopt 3         # Occupations according to the Fermi-Dirac distribution.
+tsmear 0.01      # Physical temperature (in K), however if occopt = 4,5,6 or 7
+                 # tsmear is only a convergence parameter
 
 # van-der-Waals correction
 #vdw_xc      6    # DFT-D3

@@ -9,14 +9,14 @@ chksymbreak 0
 prtden 0
 prtwf 0
 
-#Definition of the unit cell
+# Definition of the unit cell
 acell 1.0 1.0 1.0 Angstrom
 rprim
      5.4437023729394527    0.0000000000000000    0.0000000000000000
      0.0000000000000000    5.4437023729394527    0.0000000000000000
      0.0000000000000000    0.0000000000000000    5.4437023729394527
 
-#Definition of the atom types
+# Definition of the atom types
 ntypat 1          # There is only one type of atom
 znucl 14          # The keyword "znucl" refers to the atomic number of the 
                   # possible type(s) of atom. The pseudopotential(s) 
@@ -24,9 +24,9 @@ znucl 14          # The keyword "znucl" refers to the atomic number of the
                   # to the type(s) of atom. Here, the only type is Silicon.
 pseudos "si.psp8" # Specify the corresponding pseudopotential file
 
-#Definition of the atoms
-natom 8           # There are two atoms
-typat 8*1         # They both are of type 1, that is, Silicon.
+# Definition of the atoms
+natom 8           # There are eight atoms
+typat 8*1         # They both are all type 1 (Silicon)
 xred
   0.2500000000000000  0.7500000000000000  0.7500000000000000
   0.0000000000000000  0.0000000000000000  0.0000000000000000
@@ -37,7 +37,7 @@ xred
   0.7500000000000000  0.2500000000000000  0.7500000000000000
   0.5000000000000000  0.5000000000000000  0.0000000000000000
 
-#Definition of the planewave basis set
+# Definition of the planewave basis set
 ecut  400 eV      # Maximal kinetic energy cut-off, in eV
 ecutsm 0.5
 dilatmx 1.1
@@ -45,14 +45,14 @@ dilatmx 1.1
 # Exchange correlation
 ixc 11            # PBE-GGA
 
-#Definition of the k-point grid
+# Definition of the k-point grid
 kptopt 1          # Option for the automatic generation of k points, taking
                   # into account the symmetry
 ngkpt 3 3 3       # This is a 3x3x3 grid based on the primitive vectors
 nshiftk 1
 shiftk 0 0 0
 
-#Definition of the SCF procedure
+# Definition of the SCF procedure
 nstep 100         # Maximal number of SCF cycles
 toldfe 1.0d-6 eV  # Tolerance on SCF convergence (in eV)
 diemac 12.0       # Although this is not mandatory, it is worth to
@@ -61,22 +61,21 @@ diemac 12.0       # Although this is not mandatory, it is worth to
                   # is described in the "dielng" input variable section.
                   # Here, we follow the prescription for bulk silicon.
 occopt 1          # Semiconductor occupation
-#nband 32
 
 ndtset 2 jdtset 1 2
 
-#DATASET 1: geometry optimization
+# DATASET 1: geometry optimization
 #################################
- optcell1  2
- ionmov1   2
- ntime1    300
- tolmxf1   5.0d-5 # Ha/Bohr
- prtwf1    1
+optcell1  2
+ionmov1   2
+ntime1    300
+tolmxf1   5.0d-5 # Ha/Bohr
+prtwf1    1
 
-#DATASET 2 : scf calculation: GS WF in the BZ
+# DATASET 2 : scf calculation: GS WF in the BZ
 #********************************************
-   getcell2   1
-   getxred2   1
-   getwfk2    1
-   prtden2    1
-   prtposcar2 1
+getcell2   1
+getxred2   1
+getwfk2    1
+prtden2    1
+prtposcar2 1
