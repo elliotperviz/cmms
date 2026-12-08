@@ -30,6 +30,25 @@ When setting up your system in each case, you have to find an appropriate (a) fo
 
 Note that, when choosing (a) a force field for LAMMPS, you should check what properties the force-field you select has been benchmarked against. With (b), you should select the appropriate atoms from the norm-conserving pseudopotential table.
 
+Examples of properties that you may wish to investigate include (but are not limited to):
+
+**(a) Classical simulations – equilibrium molecular dynamics**
+- Average internal energy
+- Average pressure (NVT ensemble)
+- Equilibrium volume or density (NPT ensemble)
+- Radial distribution function (RDF)
+- Heat capacity
+- Thermal expansion coefficient
+
+**(b) Quantum simulations – ground-state density functional theory**
+- Equilibrium crystal structure (lattice parameters, bond lengths, bond angles).
+- Bulk modulus (from the energy–volume relationship).
+- Electronic charge density.
+- Electronic band structure and band gap (for a semiconductor/insulator).
+- Electronic density of states (DOS).
+
+You should ensure that the simulation methodology, input parameters and level of convergence are appropriate for the property that you choose to investigate. For this reason, we recommend selecting relatively simple systems to avoid excessive computational cost.
+
 Afterwards, you are required to write-up a lab report detailing the results of your investigation. The lab report must contain a **minimum** of two sections, one for each type of simulation (quantum/classical). A recommended lab report structure is to follow the style of a scientific paper, that is:
 - Abstract
 - Introduction
