@@ -2,7 +2,7 @@
 
 The final exam is an oral assessment of both your simulations and understanding of the theory, which includes any of the lecture material presented during the semester. If the topic was not presented during the course (some things we may not have time for) then we will not examine you on it.
 
-You will receive a single final grade considering both the **lab report** and the **oral exam** (there is not a separate grade for each component).
+You will receive a single final grade considering **both** the lab report and the oral exam (there is not a separate grade for each component).
 
 The current tentative dates for the oral exams (and corresponding deadlines for the lab report) are as follows:
 - Exam Date 1: TBA, Lab report: TBA
@@ -17,9 +17,7 @@ If you encounter problems whilst performing your investigations that you cannot 
 
 ## Lab report
 
-The lab report is an opportunity to demonstrate that you know not just how to use molecular dynamics or quantum mechanics simulation tools, but also that you understand the physical meaning behind the input parameters that you choose and the validity of the results which you present (as opposed to using the simulation tool as a black box). 
-
-Thus, your task is to perform your own a) classical and b) quantum simulations:
+Your task is to perform your own a) classical and b) quantum simulations:
 - Investigate **at least one** material using each approach (you may choose the same material for both).
 - Calculate at **least one** property using each approach:
   -  for a) an equilibrium ensemble-averaged property,
@@ -39,9 +37,11 @@ Afterwards, you are required to write-up a lab report detailing the results of y
 - Results
 - Conclusion
 
-We provide this outline as a suggestion, it is up to you how much information you include and how you want to structure your report, as long as you include the minimum expected results. Some example lab reports are provided in the [examples](examples/) folder. For additional notes on how to generate high quality images/plots for your report, see the next section.
+We provide this outline as a suggestion, it is up to you how much information you include and how you want to structure your report, as long as you include the minimum expected results. Nevertheless, following the suggest outline is useful as it allows you to demonstrate that:
+- You know how to setup and use molecular dynamics and quantum mechanics simulation tools
+- You understand the physical meaning behind the input parameters that you choose and the validity of the results which you present (as opposed to using the simulation tool as a black box).
 
-There is no individual mark for your lab report, rather it is considered together with your performance in the final exam when awarding you a final grade.
+Example lab reports are provided in the [examples](examples/) folder. For additional notes on how to generate high quality images/plots for your report, see the next section.
 
 ## Generating images for the lab report
 
